@@ -21,10 +21,14 @@
     <div class="intro-inner">
       <p class="intro-kicker">a little something for someone special</p>
       <h1 class="intro-name">Yachika</h1>
-      <p class="intro-sub">Press the button, betuu... I made this just for you 💛</p>
+      <p class="intro-sub">I made this just for you, babe 💛 But first, a tiny secret only we know…</p>
+      <p class="gate-q">What's the date of our most special day?</p>
+      <input id="gateInput" class="gate-input" type="text" inputmode="text"
+             placeholder="type our unforgettable day…" autocomplete="off" autocapitalize="off" />
+      <p id="gateHint" class="gate-hint">hint: the day neither of us can ever forget — November 2024 😉</p>
       <button id="enterBtn" class="btn-enter">
-        <span>Open your surprise</span>
-        <em>🎁</em>
+        <span>Unlock my surprise</span>
+        <em>🔓</em>
       </button>
       <p class="intro-hint">(turn your sound on 🔊)</p>
     </div>
@@ -49,7 +53,8 @@
           <span class="reveal d2">Birthday</span>
           <span class="script-name reveal d3">Yachika</span>
         </h1>
-        <p class="hero-tag reveal d4">My betuu, my babe, my favourite person 💛</p>
+        <p class="hero-tag reveal d4">My babe, my love, my favourite person 💛</p>
+        <p class="hero-rotator reveal d4" id="heroRotator"><span id="rotWord"></span><span class="caret">|</span></p>
         <a href="#cake" class="scroll-cue reveal d5">scroll down ↓</a>
       </div>
     </section>
@@ -59,7 +64,7 @@
       <div class="letter-card fade-up">
         <h2 class="section-title">To the girl who has my whole heart</h2>
         <p>
-          Betuu, today isn't just another date on the calendar — it's the day the
+          Babe, today isn't just another date on the calendar — it's the day the
           world got a little brighter, because it's the day <strong>you</strong> arrived in it.
         </p>
         <p>
@@ -75,9 +80,26 @@
       </div>
     </section>
 
+    <!-- HEARTBEAT -->
+    <section class="heartbeat-section" id="heartbeat">
+      <h2 class="section-title fade-up">Feel how much I mean it</h2>
+      <p class="section-sub fade-up">Press and hold my heart, babe 🫶</p>
+      <div class="heart-hold fade-up">
+        <button id="holdHeart" class="hold-heart" aria-label="press and hold">
+          <span class="hh-emoji">❤️</span>
+          <svg class="hh-ring" viewBox="0 0 120 120">
+            <circle class="hh-track" cx="60" cy="60" r="54"></circle>
+            <circle class="hh-fill" cx="60" cy="60" r="54"></circle>
+          </svg>
+        </button>
+        <p class="hold-hint" id="holdHint">hold it…</p>
+      </div>
+      <div id="heartReveal" class="heart-reveal"></div>
+    </section>
+
     <!-- CAKE -->
     <section class="cake-section" id="cake">
-      <h2 class="section-title fade-up">Make a wish, betuu 🎂</h2>
+      <h2 class="section-title fade-up">Make a wish, babe 🎂</h2>
       <p class="section-sub fade-up">Blow into your mic to blow out the candles — or just tap them.</p>
 
       <div class="cake-wrap fade-up">
@@ -113,8 +135,29 @@
     <!-- TIMELINE -->
     <section class="timeline-section" id="timeline">
       <h2 class="section-title fade-up">Our story so far</h2>
-      <p class="section-sub fade-up">(edit these moments to make them really ours)</p>
+      <p class="section-sub fade-up">From the day I first saw you, all the way to forever 💛</p>
       <div class="timeline" id="timeline-list"><!-- items injected by JS --></div>
+    </section>
+
+    <!-- TOGETHER COUNTER -->
+    <section class="counter-section" id="together">
+      <h2 class="section-title fade-up">Loving you for…</h2>
+      <p class="section-sub fade-up">since the very first day I saw you — 14ᵗʰ December 2023 ❤️</p>
+      <div class="counter-grid fade-up" id="counterGrid">
+        <div class="count-box"><span id="cDays">0</span><small>days</small></div>
+        <div class="count-box"><span id="cHours">0</span><small>hours</small></div>
+        <div class="count-box"><span id="cMins">0</span><small>minutes</small></div>
+        <div class="count-box"><span id="cSecs">0</span><small>seconds</small></div>
+      </div>
+      <p class="counter-foot fade-up">…and counting, every single second 💛</p>
+    </section>
+
+    <!-- POP A BALLOON -->
+    <section class="pop-section" id="pop">
+      <h2 class="section-title fade-up">Pop one for a little secret 🎈</h2>
+      <p class="section-sub fade-up">go on, babe — tap a balloon</p>
+      <div class="pop-row fade-up" id="popRow"><!-- balloons injected by JS --></div>
+      <p class="pop-msg" id="popMsg"></p>
     </section>
 
     <!-- GALLERY -->
@@ -124,12 +167,37 @@
       <div class="gallery-grid" id="galleryGrid"><!-- tiles injected by JS --></div>
     </section>
 
+    <!-- CHILDHOOD GALLERY -->
+    <section class="gallery-section childhood-section" id="childhood">
+      <h2 class="section-title fade-up">Tiny you, already perfect 🧸</h2>
+      <p class="section-sub fade-up">My favourite little human, from the very start 💛</p>
+      <div class="gallery-grid childhood-grid" id="childhoodGrid"><!-- tiles injected by JS --></div>
+    </section>
+
+    <!-- HER GALLERY -->
+    <section class="gallery-section solo-section" id="solo">
+      <h2 class="section-title fade-up">Just you, beautiful ✨</h2>
+      <p class="section-sub fade-up">The birthday girl, in all her glory 💛</p>
+      <div class="gallery-grid solo-grid" id="soloGrid"><!-- tiles injected by JS --></div>
+    </section>
+
+    <!-- THE QUESTION -->
+    <section class="question-section" id="question">
+      <h2 class="section-title fade-up">One last thing, babe…</h2>
+      <p class="q-text fade-up">Will you be mine, <em>forever</em>? 💍</p>
+      <div class="q-btns fade-up" id="qBtns">
+        <button id="yesBtn" class="btn-enter"><span>Yes</span> <em>💛</em></button>
+        <button id="noBtn" class="btn-soft q-no" type="button">No</button>
+      </div>
+      <p class="q-answer" id="qAnswer"></p>
+    </section>
+
     <!-- FINALE -->
     <section class="finale" id="finale">
       <div class="finale-inner fade-up">
         <h2 class="script-name big">Happy Birthday, Yachika</h2>
         <p>
-          Thank you for being you, betuu. For every laugh, every late-night talk,
+          Thank you for being you, babe. For every laugh, every late-night talk,
           every little moment that somehow becomes my favourite memory.
         </p>
         <p>Here's to your best year yet — and to all the years I get to spend loving you.</p>
