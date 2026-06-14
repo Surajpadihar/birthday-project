@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Yachika 💛</title>
+  <meta name="description" content="A little surprise, made with love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- floating petals / hearts canvas -->
+  <canvas id="petals"></canvas>
+  <!-- confetti canvas -->
+  <canvas id="confetti"></canvas>
+
+  <!-- ============ INTRO GATE ============ -->
+  <section id="intro" class="intro">
+    <div class="intro-inner">
+      <p class="intro-kicker">a little something for someone special</p>
+      <h1 class="intro-name">Yachika</h1>
+      <p class="intro-sub">Press the button, betuu... I made this just for you 💛</p>
+      <button id="enterBtn" class="btn-enter">
+        <span>Open your surprise</span>
+        <em>🎁</em>
+      </button>
+      <p class="intro-hint">(turn your sound on 🔊)</p>
+    </div>
+  </section>
+
+  <!-- ============ MAIN ============ -->
+  <main id="main" class="main hidden">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="balloons">
+        <span class="balloon b1">🎈</span>
+        <span class="balloon b2">🎈</span>
+        <span class="balloon b3">🎈</span>
+        <span class="balloon b4">🎈</span>
+        <span class="balloon b5">🎈</span>
+      </div>
+      <div class="hero-content">
+        <p class="hero-pre reveal">Today the whole world celebrates</p>
+        <h1 class="hero-title">
+          <span class="reveal d1">Happy</span>
+          <span class="reveal d2">Birthday</span>
+          <span class="script-name reveal d3">Yachika</span>
+        </h1>
+        <p class="hero-tag reveal d4">My betuu, my babe, my favourite person 💛</p>
+        <a href="#cake" class="scroll-cue reveal d5">scroll down ↓</a>
+      </div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section class="letter" id="letter">
+      <div class="letter-card fade-up">
+        <h2 class="section-title">To the girl who has my whole heart</h2>
+        <p>
+          Betuu, today isn't just another date on the calendar — it's the day the
+          world got a little brighter, because it's the day <strong>you</strong> arrived in it.
+        </p>
+        <p>
+          I'm not always great with words out loud, so I built this little corner of
+          the internet to say what I feel: that you are my calm and my chaos, my home
+          and my adventure, the best part of every ordinary day.
+        </p>
+        <p>
+          Scroll on, babe. There's cake to blow out, secrets to open, and our story
+          waiting for you. 💛
+        </p>
+        <p class="signature">— always yours</p>
+      </div>
+    </section>
+
+    <!-- CAKE -->
+    <section class="cake-section" id="cake">
+      <h2 class="section-title fade-up">Make a wish, betuu 🎂</h2>
+      <p class="section-sub fade-up">Blow into your mic to blow out the candles — or just tap them.</p>
+
+      <div class="cake-wrap fade-up">
+        <div class="cake" id="cakeEl">
+          <div class="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-mid"></div>
+          <div class="cake-bottom"></div>
+          <div class="plate"></div>
+        </div>
+      </div>
+
+      <div class="cake-controls fade-up">
+        <button id="micBtn" class="btn-soft">🎤 Use my mic to blow</button>
+        <button id="blowBtn" class="btn-soft">💨 Or tap to blow them out</button>
+      </div>
+      <div id="wishMsg" class="wish-msg"></div>
+    </section>
+
+    <!-- LOVE NOTES -->
+    <section class="notes-section" id="notes">
+      <h2 class="section-title fade-up">Reasons I'm crazy about you</h2>
+      <p class="section-sub fade-up">Tap a heart to open it 💌</p>
+      <div class="notes-grid" id="notesGrid"><!-- cards injected by JS --></div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section" id="timeline">
+      <h2 class="section-title fade-up">Our story so far</h2>
+      <p class="section-sub fade-up">(edit these moments to make them really ours)</p>
+      <div class="timeline" id="timeline-list"><!-- items injected by JS --></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section" id="gallery">
+      <h2 class="section-title fade-up">Us, in pictures</h2>
+      <p class="section-sub fade-up">Drop your photos into <code>assets/photos/</code> (see the README)</p>
+      <div class="gallery-grid" id="galleryGrid"><!-- tiles injected by JS --></div>
+    </section>
+
+    <!-- FINALE -->
+    <section class="finale" id="finale">
+      <div class="finale-inner fade-up">
+        <h2 class="script-name big">Happy Birthday, Yachika</h2>
+        <p>
+          Thank you for being you, betuu. For every laugh, every late-night talk,
+          every little moment that somehow becomes my favourite memory.
+        </p>
+        <p>Here's to your best year yet — and to all the years I get to spend loving you.</p>
+        <button id="celebrateBtn" class="btn-enter"><span>One more surprise</span> <em>🎉</em></button>
+        <p class="finale-sign">with all my heart, always 💛</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox hidden">
+    <span class="lightbox-close">×</span>
+    <img id="lightbox-img" src="" alt="memory" />
+  </div>
+
+  <!-- soft background music (royalty-free placeholder; swap for 'her' song) -->
+  <audio id="bgm" loop>
+    <source src="assets/song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button id="muteBtn" class="mute-btn hidden" title="music on/off">🔊</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
